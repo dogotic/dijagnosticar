@@ -31,6 +31,8 @@ adb install -r build/android-arm64-debug/android-build/build/outputs/apk/debug/a
 
 User manual and code documentation (Croatian) are in `docs/*.md`. Images are in `docs/images/`; they are phone screenshots, half-size JPEGs. Regenerate the PDFs with `python3 docs/build_pdf.py`, which needs `pip install markdown` and a Chromium-based browser (`brave` on this machine). Nested lists in those Markdown files need 4-space indentation, or python-markdown flattens them. Keep the docs in sync when features change.
 
+Qt 6.9 is the minimum version, because the QML `SafeArea` attached property was added in 6.9. To build a signed release APK, use `-DCMAKE_BUILD_TYPE=Release -DQT_ANDROID_SIGN_APK=ON` plus the `QT_ANDROID_KEYSTORE_PATH`, `QT_ANDROID_KEYSTORE_ALIAS`, `QT_ANDROID_KEYSTORE_STORE_PASS` and `QT_ANDROID_KEYSTORE_KEY_PASS` environment variables. The output is `android-build/build/outputs/apk/release/android-build-release-signed.apk`. Full build docs (Croatian) are in `docs/dokumentacija-koda.md`, chapter 3.
+
 Android permissions (Bluetooth, location ≤ API 30, Internet) come from the Qt modules' dependency XML files. There is no custom `AndroidManifest.xml`.
 
 ## Architecture
