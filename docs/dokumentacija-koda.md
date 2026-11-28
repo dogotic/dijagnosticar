@@ -94,11 +94,11 @@ cmake --build build/android-arm64-debug --target apk
 adb install -r build/android-arm64-debug/android-build/build/outputs/apk/debug/android-build-debug.apk
 ```
 
-Debug APK je velik (~70 MB), jer nosi Qt biblioteke s informacijama za ispravljanje grešaka i putanje s računala na kojem je izgrađen. Za distribuciju koristi release build.
+Debug APK ima ~70 MB. Biblioteka same aplikacije u njemu ima ~18 MB, jer sadrži informacije za ispravljanje grešaka i putanje s računala na kojem je izgrađena. Za distribuciju koristi release build.
 
 ### 3.4 Android APK (release, potpisan)
 
-Release APK je manji i brži, ali mora biti potpisan vlastitim ključem. Ključ (*keystore*) se izradi jednom i **čuva izvan repozitorija**. Tko ima ključ, može objavljivati nadogradnje aplikacije pod istim imenom.
+Release build je optimiziran i ne sadrži putanje s računala; biblioteka aplikacije ima ~0,9 MB. Ukupni APK je i dalje ~69 MB, jer većinu čine Qt biblioteke. Release APK mora biti potpisan vlastitim ključem. Ključ (*keystore*) se izradi jednom i **čuva izvan repozitorija**. Tko ima ključ, može objavljivati nadogradnje aplikacije pod istim imenom.
 
 ```sh
 # Jednom: izrada ključa (traži lozinku i podatke o vlasniku)

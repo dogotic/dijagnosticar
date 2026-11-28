@@ -27,6 +27,8 @@ Aplikacija se instalira iz APK datoteke:
 1. Na mobitelu u postavkama dopusti instalaciju aplikacija iz nepoznatih izvora za aplikaciju kojom otvaraš APK (npr. upravitelj datoteka).
 2. Otvori `dijagnosticar.apk` i potvrdi instalaciju.
 
+Kako se aplikacija gradi iz izvornog koda, opisano je u dokumentu *Dijagnostičar – dokumentacija koda*, poglavlje 3.
+
 Kod prvog spajanja na Bluetooth adapter aplikacija traži dozvolu za **Uređaje u blizini** (Bluetooth). Dopusti je, inače se aplikacija ne može spojiti.
 
 ## 3. Prvi koraci
